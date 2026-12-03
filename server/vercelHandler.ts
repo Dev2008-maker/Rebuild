@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { handleApiRequest } from '../server/aiBackendPlugin.ts';
+import { handleApiRequest } from './aiBackendPlugin.ts';
 
 function normalizeVercelApiUrl(req: IncomingMessage): void {
   const raw = req.url || '/';
