@@ -891,7 +891,7 @@ export async function buildDesignFromReferenceCapture(input: {
           : `Welcome to ${cleanTitle}`),
     heroSubheading:
       input.heroSubheading?.trim() ||
-      'Fully reconstructed into editable VisualForge blocks, colors, and responsive sections.',
+      'Fully reconstructed into editable Rebuild blocks, colors, and responsive sections.',
     heroCta: layoutType === 'commerce' ? 'Shop Featured' : 'Get Started',
     sections: [
       {
