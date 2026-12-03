@@ -1,0 +1,585 @@
+@import 'grapesjs/dist/css/grapes.min.css';
+@import 'tailwindcss';
+
+/* ── Rebuild Design System Tokens (Preserved Light Theme) ── */
+:root,
+[data-theme='light'] {
+  --background: #F1F2F8;
+  --surface: #FFFFFF;
+  --surface-raised: #F7F7FC;
+  --surface-hover: #ECEDF7;
+  --workspace-bg: #E9EBF4;
+  --border: #DFE1EB;
+  --border-strong: #C9CDD9;
+  --text-primary: #202236;
+  --text-secondary: #60657A;
+  --text-muted: #85899B;
+  --accent: #7047FF;
+  --accent-hover: #5D34EB;
+  --accent-soft: rgba(112, 71, 255, 0.11);
+  --accent-cyan: #109AB0;
+  --accent-cyan-soft: rgba(32, 184, 207, 0.14);
+  --accent-coral: #E04B69;
+  --accent-coral-soft: rgba(255, 117, 143, 0.16);
+  --accent-lime: #5A8B14;
+  --accent-lime-dot: #A3D957;
+  --accent-lime-soft: rgba(163, 217, 87, 0.22);
+  --accent-amber: #BA6D08;
+  --accent-amber-dot: #FFB84D;
+  --accent-amber-soft: rgba(255, 184, 77, 0.22);
+  --success: #16A34A;
+  --success-soft: rgba(34, 197, 94, 0.12);
+  --info: #20B8CF;
+  --warning: #D97706;
+  --danger: #E11D48;
+  --canvas-dot: #CFD3E3;
+  --shadow-panel: 0 4px 16px -4px rgba(32, 34, 54, 0.08);
+  --shadow-float: 0 12px 28px -6px rgba(32, 34, 54, 0.14);
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+/* ── GrapesJS CSS Variables (Follow Active Theme) ── */
+:root {
+  --gjs-main-color: var(--surface);
+  --gjs-primary-color: var(--accent);
+  --gjs-secondary-color: var(--border);
+  --gjs-font-color: var(--text-primary);
+  --gjs-font-color-active: var(--accent);
+  --gjs-main-dark-color: var(--surface-raised);
+  --gjs-secondary-dark-color: var(--surface);
+  --gjs-main-light-color: var(--surface-raised);
+  --gjs-secondary-light-color: var(--text-muted);
+}
+
+/* Hide default panels - we provide custom React UI */
+.gjs-pn-panels,
+.gjs-pn-views-container {
+  display: none !important;
+}
+
+/* Canvas wrapper */
+.gjs-editor {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+.gjs-cv-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  background-color: transparent !important;
+}
+
+.gjs-cv-canvas-bg {
+  background-color: transparent !important;
+}
+
+/* Canvas frame wrapper & viewport centering */
+.gjs-frame-wrapper {
+  margin: 0 auto !important;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border-radius: 10px !important;
+}
+
+/* Canvas frame (the editable website container — NEVER apply dark chrome to user content) */
+.gjs-frame {
+  margin: 0 auto !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-float) !important;
+  border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   ACCESSIBLE KEYBOARD FOCUS RINGS (STUDIO CHROME ONLY)
+   ========================================================================== */
+
+.vf-studio-chrome :is(button, a, input, select, textarea, [tabindex]):focus-visible,
+.vf-themed-modal :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   LEFT SIDEBAR: BLOCK MANAGER (ELECTRIC STUDIO THEME)
+   ========================================================================== */
+
+#gjs-blocks,
+.gjs-blocks-cs,
+.gjs-blocks-c {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.gjs-block-category {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.gjs-block-category .gjs-title,
+.gjs-category-title {
+  background-color: var(--surface-raised) !important;
+  color: var(--text-secondary) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  padding: 9px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.gjs-block-category .gjs-caret-icon {
+  font-size: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-left: 4px solid transparent !important;
+  border-right: 4px solid transparent !important;
+  border-top: 5px solid var(--text-muted) !important;
+  margin-right: 2px !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.15s ease !important;
+}
+
+.gjs-block-category.gjs-open .gjs-caret-icon {
+  transform: rotate(0deg) !important;
+}
+
+.gjs-block-category:not(.gjs-open) .gjs-caret-icon {
+  transform: rotate(-90deg) !important;
+}
+
+.gjs-block-category .gjs-title:hover,
+.gjs-category-title:hover {
+  background-color: var(--surface-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Subtle Electric Studio category color indicator dots */
+.gjs-block-category .gjs-title::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.gjs-block-category:nth-of-type(5n+2) .gjs-title::before {
+  background-color: var(--accent-cyan);
+}
+.gjs-block-category:nth-of-type(5n+3) .gjs-title::before {
+  background-color: var(--accent-lime-dot);
+}
+.gjs-block-category:nth-of-type(5n+4) .gjs-title::before {
+  background-color: var(--accent-amber-dot);
+}
+.gjs-block-category:nth-of-type(5n+5) .gjs-title::before {
+  background-color: var(--accent-coral);
+}
+
+.gjs-blocks-c {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 10px !important;
+}
+
+.gjs-block {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 11px 6px !important;
+  min-height: 76px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background-color: var(--surface-raised) !important;
+  color: var(--text-primary) !important;
+  cursor: grab !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+.gjs-block:hover {
+  transform: translateY(-1px) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 4px 12px -3px var(--accent-soft), 0 0 0 1px var(--accent) !important;
+  background-color: var(--surface) !important;
+  color: var(--accent) !important;
+}
+
+.gjs-block:active {
+  cursor: grabbing !important;
+  transform: scale(0.98) !important;
+}
+
+.gjs-block svg {
+  width: 19px !important;
+  height: 19px !important;
+  color: var(--text-secondary) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  transition: color 0.16s ease, transform 0.16s ease !important;
+}
+
+.gjs-block:hover svg {
+  color: var(--accent) !important;
+  transform: scale(1.06) !important;
+}
+
+.gjs-block-label {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  margin-top: 7px !important;
+  line-height: 1.2 !important;
+}
+
+.gjs-block:hover .gjs-block-label {
+  color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   RIGHT SIDEBAR: STYLE MANAGER (ELECTRIC STUDIO THEME)
+   ========================================================================== */
+
+#gjs-styles,
+.gjs-sm-sectors {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.gjs-sm-sector {
+  border-bottom: 1px solid var(--border) !important;
+  background-color: var(--surface) !important;
+}
+
+.gjs-sm-sector-title {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--text-secondary) !important;
+  padding: 10px 14px !important;
+  background-color: var(--surface-raised) !important;
+  border-bottom: 1px solid var(--border) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.gjs-sm-sector-title:hover {
+  background-color: var(--surface-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.gjs-sm-sector-caret {
+  fill: var(--text-muted) !important;
+}
+
+.gjs-sm-properties {
+  padding: 12px 12px !important;
+  background-color: var(--surface) !important;
+}
+
+.gjs-sm-property {
+  margin-bottom: 11px !important;
+  padding: 0 3px !important;
+  box-sizing: border-box !important;
+}
+
+.gjs-sm-label {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 5px !important;
+  display: block !important;
+}
+
+.gjs-field,
+.gjs-sm-field {
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--surface-raised) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s !important;
+}
+
+.gjs-field:focus-within,
+.gjs-sm-field:focus-within {
+  border-color: var(--accent) !important;
+  background-color: var(--surface) !important;
+  box-shadow: 0 0 0 2px var(--accent-soft) !important;
+}
+
+.gjs-field input,
+.gjs-field select,
+.gjs-field textarea,
+.gjs-sm-field input,
+.gjs-sm-field select,
+.gjs-sm-field textarea {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 12px !important;
+  color: var(--text-primary) !important;
+  padding: 6px 8px !important;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.gjs-field select option,
+.gjs-sm-field select option {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.gjs-sm-field.gjs-sm-composite {
+  background-color: var(--surface-raised) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+}
+
+.gjs-sm-composite .gjs-sm-property {
+  padding: 0 4px !important;
+}
+
+.gjs-radio-items {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background-color: var(--surface-raised) !important;
+  display: flex !important;
+}
+
+.gjs-radio-item {
+  border-left: 1px solid var(--border) !important;
+  flex: 1 1 auto !important;
+  text-align: center !important;
+}
+
+.gjs-radio-item:first-child {
+  border-left: none !important;
+}
+
+.gjs-radio-item-label {
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+  background-color: var(--surface-raised) !important;
+  cursor: pointer !important;
+  display: block !important;
+  transition: all 0.15s ease !important;
+}
+
+.gjs-radio-item input:checked + .gjs-radio-item-label {
+  background-color: var(--accent) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.gjs-field-color {
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--surface-raised) !important;
+}
+
+.gjs-field-colorp {
+  border-left: 1px solid var(--border) !important;
+}
+
+.gjs-color-preview {
+  border-radius: 5px !important;
+}
+
+.gjs-field-arrows,
+.gjs-field-unit {
+  color: var(--text-muted) !important;
+}
+
+/* ==========================================================================
+   TRAIT MANAGER (ATTRIBUTES & SETTINGS)
+   ========================================================================== */
+
+#gjs-traits,
+.gjs-trt-traits {
+  padding: 12px 14px !important;
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+}
+
+.gjs-trt-trait {
+  margin-bottom: 12px !important;
+}
+
+.gjs-trt-trait .gjs-label-wrp {
+  font-family: 'Inter', system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 5px !important;
+}
+
+/* ==========================================================================
+   CANVAS ELEMENT SELECTION & COMPONENT TOOLBAR
+   ========================================================================== */
+
+.gjs-selected {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: -2px !important;
+}
+
+.gjs-highlighter,
+.gjs-highlighter-sel {
+  outline-color: var(--accent) !important;
+}
+
+.gjs-toolbar {
+  background-color: var(--accent) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 2px !important;
+}
+
+.gjs-toolbar-item {
+  color: #FFFFFF !important;
+}
+
+.gjs-resizer-h {
+  border-color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   LAYER MANAGER (ELECTRIC STUDIO THEME)
+   ========================================================================== */
+
+#gjs-layers,
+.gjs-layers {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.gjs-layer {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 12px !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.gjs-layer:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+.gjs-layer.gjs-layer-selected,
+.gjs-layer-selected {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+.gjs-layer-title {
+  padding: 7px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.gjs-layer-name {
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+}
+
+.gjs-layer-selected .gjs-layer-name {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+.gjs-layer-caret {
+  color: var(--text-muted) !important;
+}
+
+.gjs-layer-count {
+  font-size: 10px !important;
+  background-color: var(--surface-raised) !important;
+  color: var(--text-secondary) !important;
+  border-radius: 999px !important;
+  padding: 1px 6px !important;
+}
+
+.gjs-layer-vis,
+.gjs-layer-move {
+  color: var(--text-muted) !important;
+}
+
+.gjs-layer-vis:hover,
+.gjs-layer-move:hover {
+  color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   SCROLLBAR STYLES
+   ========================================================================== */
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

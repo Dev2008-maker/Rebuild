@@ -1,0 +1,76 @@
+/* Scoped motion & editorial reveal primitives for the VisualForge dark marketing landing page */
+
+@keyframes vfWordRise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes vfFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vf-hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: vfWordRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vf-hero-fade {
+  opacity: 0;
+  animation: vfFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll-triggered section & card reveals */
+.vf-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.vf-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll-linked depth transformation using --vf-scroll (0..1) */
+.vf-scroll-stage {
+  transform: translateY(calc((0.5 - var(--vf-scroll, 0.5)) * 28px))
+    scale(calc(0.97 + min(var(--vf-scroll, 0.5), 0.5) * 0.06));
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-hero-word,
+  .vf-hero-fade,
+  .vf-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .vf-scroll-stage {
+    transform: none !important;
+    transition: none !important;
+  }
+}
